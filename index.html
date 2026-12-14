@@ -2056,34 +2056,13 @@ function App() {
               <div className="text-slate-600">{targetCancelEvent.location}</div>
             </div>
 
-            {/* 分岐1：定員到達中 かつ キャンセル待ち1人以上（繰り上がり＆本人への個別LINE通知のみ・グループ投稿なし） */}
+            {/* 分岐1：定員到達中 かつ キャンセル待ち1人以上（シンプルな繰り上がり案内のみ表示） */}
             {cancelModalAnalysis.caseType === 'PROMOTE_WAITLIST' && (
-              <div className="space-y-2.5">
-                <div className="bg-blue-50 border border-blue-300 rounded-xl p-3 text-[13.5px] text-blue-950 leading-relaxed flex items-start gap-2">
-                  <Bell className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                  <span>
-                    キャンセル待ち1番の
-                    <strong className="font-extrabold">
-                      【{cancelModalAnalysis.firstWaiterName}
-                      {cancelModalAnalysis.isMemberWaiter ? 'さん' : ''}】
-                    </strong>
-                    が自動で参加確定に繰り上がり、
-                    {cancelModalAnalysis.isMemberWaiter
-                      ? '本人に個別通知が送信されます（空き枠は発生しないため、グループ全体への空き募集投稿は行われません）。'
-                      : '参加枠へ移動します（グループ全体への空き募集投稿は行われません）。'}
-                  </span>
-                </div>
-
-                {cancelModalAnalysis.isMemberWaiter && (
-                  <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3">
-                    <div className="text-[12.5px] font-bold text-emerald-900 mb-1.5">
-                      📩 {cancelModalAnalysis.firstWaiterName}さん本人へ自動送信されるLINE個別通知
-                    </div>
-                    <pre className="bg-white rounded-lg p-2.5 border border-emerald-200 text-[13px] text-slate-800 whitespace-pre-wrap font-sans leading-relaxed break-all">
-                      {cancelModalAnalysis.directPreviewText}
-                    </pre>
-                  </div>
-                )}
+              <div className="bg-blue-50 border border-blue-300 rounded-xl p-3 text-[13.5px] text-blue-950 leading-relaxed flex items-start gap-2">
+                <Bell className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                <span>
+                  キャンセルを確定すると、キャンセル待ちの方が自動的に参加へ繰り上がります。
+                </span>
               </div>
             )}
 
